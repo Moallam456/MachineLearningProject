@@ -3,14 +3,14 @@
 Run from the repository root:
     streamlit run app.py
 
-Each task has its own page module in src/app/. The regression page is
-implemented; the classification and clustering pages are placeholders for
-the teammates who own those tasks.
+Each task has its own page module in src/app/ with a render() function.
+The regression and classification pages are implemented; the clustering
+page is a placeholder until that task is added.
 """
 
 import streamlit as st
 
-from src.app import regression_page
+from src.app import classification_page, regression_page
 
 
 st.set_page_config(page_title="City Hotel ML project", layout="wide")
@@ -27,7 +27,7 @@ def placeholder(task):
     return render
 
 
-PAGES["Classification (IsCanceled)"] = placeholder("Classification")
+PAGES["Classification (IsCanceled)"] = classification_page.render
 PAGES["Clustering"] = placeholder("Clustering")
 
 choice = st.sidebar.radio("Task", list(PAGES))
