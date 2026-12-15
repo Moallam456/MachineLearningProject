@@ -10,7 +10,7 @@ the teammates who own those tasks.
 
 import streamlit as st
 
-from src.app import regression_page
+from src.app import clustering_page, regression_page
 
 
 st.set_page_config(page_title="City Hotel ML project", layout="wide")
@@ -28,7 +28,7 @@ def placeholder(task):
 
 
 PAGES["Classification (IsCanceled)"] = placeholder("Classification")
-PAGES["Clustering"] = placeholder("Clustering")
+PAGES["Clustering"] = clustering_page.render
 
 choice = st.sidebar.radio("Task", list(PAGES))
 st.sidebar.divider()
