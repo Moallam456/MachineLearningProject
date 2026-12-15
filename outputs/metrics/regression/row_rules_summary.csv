@@ -1,0 +1,6 @@
+rule,rows
+rows_before,79330
+ADR <= 0 (removed),1208
+  of which zero-night bookings,331
+ADR > 1000 (removed),1
+rows_after,78121

@@ -1,0 +1,23 @@
+model,hyperparameter,search_values,n_iter,training_rows
+ridge,alpha,log-uniform between 0.001 and 1000,30,all
+knn,n_neighbors,integers 3 to 60,20,all
+knn,weights,"['uniform', 'distance']",20,all
+knn,p,"[1, 2]",20,all
+random_forest,n_estimators,"[100, 200, 300, 500]",20,all
+random_forest,max_depth,"[None, 10, 20, 30]",20,all
+random_forest,min_samples_leaf,"[1, 2, 5, 10]",20,all
+random_forest,max_features,"['sqrt', 0.3, 0.5, 1.0]",20,all
+xgboost,n_estimators,integers 200 to 1500,40,all
+xgboost,learning_rate,log-uniform between 0.01 and 0.3,40,all
+xgboost,max_depth,integers 3 to 10,40,all
+xgboost,min_child_weight,log-uniform between 1 and 20,40,all
+xgboost,subsample,uniform between 0.6 and 1,40,all
+xgboost,colsample_bytree,uniform between 0.5 and 1,40,all
+xgboost,reg_lambda,log-uniform between 0.01 and 10,40,all
+mlp,hidden_layer_sizes,"[(64,), (128,), (64, 32), (128, 64), (256, 128)]",15,all
+mlp,alpha,log-uniform between 1e-05 and 0.1,15,all
+mlp,learning_rate_init,log-uniform between 0.0001 and 0.01,15,all
+mlp,batch_size,"[64, 128, 256]",15,all
+svr,C,log-uniform between 1 and 1000,15,10000
+svr,epsilon,log-uniform between 0.1 and 20,15,10000
+svr,gamma,log-uniform between 0.0001 and 0.1,15,10000

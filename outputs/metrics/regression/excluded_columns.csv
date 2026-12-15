@@ -1,0 +1,11 @@
+column,reason_excluded
+ADR,Target variable.
+IsCanceled,Outcome decided after the booking is made (future).
+ReservationStatus,Final booking outcome (future).
+ReservationStatusDate,Date of the final status (future).
+AssignedRoomType,"Decided at check-in, may include upgrades (future)."
+BookingChanges,Counts amendments made until check-in (future).
+TotalOfSpecialRequests,Final count; requests can be added after booking (future).
+RequiredCarParkingSpaces,Often requested later or at arrival (future).
+DaysInWaitingList,Only complete once the booking leaves the waiting list; excluded to keep the prediction point at booking creation.
+ArrivalDateYear,Test years are later than all training years; a model cannot learn an unseen year (see the D3 trend experiment).

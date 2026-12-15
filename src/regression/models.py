@@ -10,21 +10,30 @@ Model list (14 configurations in total):
 
 Protocol (decision D4):
     - Tuning: RandomizedSearchCV on the training split only.
-    - Cross-validation: 5 time-ordered folds; each fold trains on
-      earlier arrival dates and validates on later ones. Folds are cut
-      at date boundaries, so bookings arriving on the same day (often
+    - Cross-validation: 3 time-ordered folds. Each fold trains on all
+      arrival dates before a 2-month validation block (Jul-Aug,
+      Sep-Oct, Nov-Dec 2016), so every fold has at least 12 months of
+      history and has seen every month of the year. Folds with less
+      history made unregularised models fail on unseen months
+      (e.g. linear regression MAE 50-76 vs 20 for the mean predictor)
+      and would have distorted tuning. Folds are cut at month
+      boundaries, so bookings arriving on the same day (often
       identical group bookings) never sit on both sides of a fold.
     - Optimisation metric: MAE (in ADR currency units).
     - Model selection: validation-split MAE of the tuned models.
     - The test split is used once, by the final model only.
 """
 
+import json
+from pathlib import Path
+
 import numpy as np
+import pandas as pd
 from scipy.stats import loguniform, randint, uniform
+from sklearn.base import clone
 from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import LinearRegression, Ridge
-from sklearn.model_selection import TimeSeriesSplit
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
@@ -38,7 +47,9 @@ from src.preprocessing.regression import RANDOM_STATE, build_m2_preprocessor
 # Experiment protocol
 # ---------------------------------------------------------------------------
 
-CV_SPLITS = 5
+CV_SPLITS = 3
+CV_BLOCK_MONTHS = 2
+MIN_TRAINING_MONTHS = 12
 OPTIMISATION_METRIC = "neg_mean_absolute_error"
 
 # Metrics recorded during cross-validation (sklearn reports errors as
@@ -55,27 +66,41 @@ CV_SCORING = {
 SVR_TRAINING_ROWS = 10_000
 
 
-def time_ordered_folds(dates, n_splits=CV_SPLITS):
+def time_ordered_folds(
+    dates,
+    n_splits=CV_SPLITS,
+    block_months=CV_BLOCK_MONTHS,
+    min_training_months=MIN_TRAINING_MONTHS,
+):
     """Return (train_idx, validation_idx) pairs for time-ordered CV.
 
-    `dates` must be sorted (load_regression_splits guarantees this).
-    Folds are built on the list of distinct arrival dates, then mapped
-    back to rows, so one arrival date always falls in a single fold.
+    The last `n_splits` blocks of `block_months` calendar months are the
+    validation blocks; each fold trains on every row before its block
+    (an expanding window). Blocks start on the first day of a month, so
+    one arrival date always falls on one side of a fold.
     """
-    dates = np.asarray(dates)
-    unique_dates = np.unique(dates)
+    dates = pd.to_datetime(pd.Series(np.asarray(dates)))
+    first_month = dates.min().to_period("M").to_timestamp()
+    end = (dates.max().to_period("M") + 1).to_timestamp()
 
     folds = []
-    for train_dates_idx, valid_dates_idx in TimeSeriesSplit(
-        n_splits=n_splits
-    ).split(unique_dates):
-        last_train_date = unique_dates[train_dates_idx[-1]]
-        first_valid_date = unique_dates[valid_dates_idx[0]]
-        last_valid_date = unique_dates[valid_dates_idx[-1]]
+    for k in range(n_splits, 0, -1):
+        valid_start = end - pd.DateOffset(months=k * block_months)
+        valid_end = valid_start + pd.DateOffset(months=block_months)
 
-        train_rows = np.flatnonzero(dates <= last_train_date)
+        history_months = (
+            (valid_start.year - first_month.year) * 12
+            + valid_start.month - first_month.month
+        )
+        if history_months < min_training_months:
+            raise ValueError(
+                f"Fold starting {valid_start.date()} has only "
+                f"{history_months} months of training history."
+            )
+
+        train_rows = np.flatnonzero(dates < valid_start)
         valid_rows = np.flatnonzero(
-            (dates >= first_valid_date) & (dates <= last_valid_date)
+            (dates >= valid_start) & (dates < valid_end)
         )
         folds.append((train_rows, valid_rows))
 
@@ -192,6 +217,35 @@ def tunable_models():
             "max_train_rows": SVR_TRAINING_ROWS,
         },
     }
+
+
+DEFAULT_TUNING_DIR = (
+    Path(__file__).resolve().parents[2]
+    / "outputs" / "metrics" / "regression" / "tuning"
+)
+
+
+def tuned_estimator(name, tuning_dir=DEFAULT_TUNING_DIR):
+    """Unfitted estimator with the best hyperparameters found by tuning.
+
+    Reads <name>_best_params.json written by run_experiments.py.
+    """
+    params_file = Path(tuning_dir) / f"{name}_best_params.json"
+    if not params_file.exists():
+        raise FileNotFoundError(
+            f"{params_file} not found - run "
+            f"'python -m src.regression.run_experiments --model {name}' first."
+        )
+
+    with open(params_file) as file:
+        params = json.load(file)
+
+    # JSON has no tuples; MLP layer sizes must be a tuple.
+    if "hidden_layer_sizes" in params:
+        params["hidden_layer_sizes"] = tuple(params["hidden_layer_sizes"])
+
+    estimator = clone(tunable_models()[name]["baseline"])
+    return estimator.set_params(**params)
 
 
 def describe_search_values(values):

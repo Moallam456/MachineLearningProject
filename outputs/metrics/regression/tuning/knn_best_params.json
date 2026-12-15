@@ -1,0 +1,5 @@
+{
+  "n_neighbors": 46,
+  "p": 1,
+  "weights": "distance"
+}
