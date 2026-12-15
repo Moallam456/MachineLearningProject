@@ -1,0 +1,62 @@
+{
+  "task": "ADR regression (City Hotel H2)",
+  "selected_model": "random_forest",
+  "selection_rule": "Lowest validation MAE among the tuned models (D4).",
+  "finalists": [
+    "random_forest",
+    "xgboost",
+    "svr"
+  ],
+  "artifacts": {
+    "random_forest": "artifacts/regression/random_forest.joblib",
+    "xgboost": "artifacts/regression/xgboost.joblib",
+    "svr": "artifacts/regression/svr.joblib"
+  },
+  "numeric_features": [
+    "LeadTime",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled"
+  ],
+  "categorical_features": [
+    "ArrivalDateMonth",
+    "Meal",
+    "Country",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "Agent",
+    "Company"
+  ],
+  "excluded_columns": {
+    "ADR": "Target variable.",
+    "IsCanceled": "Outcome decided after the booking is made (future).",
+    "ReservationStatus": "Final booking outcome (future).",
+    "ReservationStatusDate": "Date of the final status (future).",
+    "AssignedRoomType": "Decided at check-in, may include upgrades (future).",
+    "BookingChanges": "Counts amendments made until check-in (future).",
+    "TotalOfSpecialRequests": "Final count; requests can be added after booking (future).",
+    "RequiredCarParkingSpaces": "Often requested later or at arrival (future).",
+    "DaysInWaitingList": "Only complete once the booking leaves the waiting list; excluded to keep the prediction point at booking creation.",
+    "ArrivalDateYear": "Test years are later than all training years; a model cannot learn an unseen year (see the D3 trend experiment)."
+  },
+  "target_rules": "0 < ADR <= 1000",
+  "trained_on": "train + validation (2015-07-01 to 2017-04-30)",
+  "created": "2026-12-15T11:03:53",
+  "versions": {
+    "python": "3.14.11",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4"
+  }
+}
