@@ -1,0 +1,33 @@
+model,hyperparameter,search_values,n_iter,training_rows
+logistic_regression,solver,['liblinear'],30,all
+logistic_regression,l1_ratio,"[0.0, 1.0]",30,all
+logistic_regression,C,log-uniform between 0.001 and 100,30,all
+logistic_regression,class_weight,"[None, 'balanced']",30,all
+gaussian_nb,var_smoothing,log-uniform between 1e-10 and 1,20,all
+decision_tree,criterion,"['gini', 'entropy']",40,all
+decision_tree,max_depth,"[4, 6, 8, 10, 12, 15, 20, None]",40,all
+decision_tree,min_samples_leaf,integers 1 to 200,40,all
+decision_tree,class_weight,"[None, 'balanced']",40,all
+random_forest,n_estimators,"[100, 200, 300, 500]",20,all
+random_forest,max_depth,"[None, 10, 20, 30]",20,all
+random_forest,min_samples_leaf,"[1, 2, 5, 10, 20]",20,all
+random_forest,max_features,"['sqrt', 0.3, 0.5]",20,all
+random_forest,class_weight,"[None, 'balanced', 'balanced_subsample']",20,all
+xgboost,n_estimators,integers 200 to 1500,40,all
+xgboost,learning_rate,log-uniform between 0.01 and 0.3,40,all
+xgboost,max_depth,integers 2 to 10,40,all
+xgboost,min_child_weight,log-uniform between 1 and 50,40,all
+xgboost,subsample,uniform between 0.6 and 1,40,all
+xgboost,colsample_bytree,uniform between 0.5 and 1,40,all
+xgboost,reg_lambda,log-uniform between 0.01 and 10,40,all
+xgboost,scale_pos_weight,"[1.0, 1.42]",40,all
+knn,n_neighbors,integers 5 to 200,20,all
+knn,weights,"['uniform', 'distance']",20,all
+knn,p,"[1, 2]",20,all
+mlp,hidden_layer_sizes,"[(64,), (128,), (64, 32), (128, 64), (256, 128)]",15,all
+mlp,alpha,log-uniform between 1e-05 and 0.1,15,all
+mlp,learning_rate_init,log-uniform between 0.0001 and 0.01,15,all
+mlp,batch_size,"[64, 128, 256]",15,all
+svm,C,log-uniform between 0.1 and 100,15,10000
+svm,gamma,log-uniform between 0.0001 and 0.1,15,10000
+svm,class_weight,"[None, 'balanced']",15,10000

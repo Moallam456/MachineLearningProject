@@ -1,0 +1,6 @@
+{
+  "class_weight": null,
+  "criterion": "gini",
+  "max_depth": 8,
+  "min_samples_leaf": 170
+}
