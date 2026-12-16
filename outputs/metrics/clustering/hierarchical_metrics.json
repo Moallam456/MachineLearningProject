@@ -1,0 +1,48 @@
+{
+  "model": "Agglomerative",
+  "baseline": {
+    "params": {
+      "n_clusters": 3,
+      "linkage": "ward"
+    },
+    "silhouette_10k": 0.1518,
+    "davies_bouldin": 2.1532,
+    "calinski_harabasz": 1189.84,
+    "min_cluster_pct": 8.81,
+    "fit_time_seconds": 2.903,
+    "n_clusters_found": 3
+  },
+  "tuned": {
+    "params": {
+      "n_clusters": 3,
+      "linkage": "ward"
+    },
+    "silhouette_10k": 0.1518,
+    "davies_bouldin": 2.1532,
+    "calinski_harabasz": 1189.84,
+    "min_cluster_pct": 8.81,
+    "fit_time_seconds": 2.752,
+    "n_clusters_found": 3
+  },
+  "search_space": {
+    "n_clusters": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "linkage": [
+      "ward",
+      "complete",
+      "average"
+    ]
+  },
+  "selection_criterion": "Same rule as K-Means: among n_clusters in [3..8] with min_cluster_pct >= 3.0%, maximize the equal-weight composite score 0.5 * norm(silhouette) + 0.5 * norm(-davies_bouldin). All metrics are computed on the fixed 10,000-row sample. No supervised labels are used.",
+  "evaluation_data": "Fixed 10,000-row sample (get_silhouette_sample_indices, seed 42); Silhouette, Davies-Bouldin, Calinski-Harabasz and cluster shares are all computed on this sample because of the O(N^2) memory cost.",
+  "n_rows": 10000,
+  "n_rows_full_dataset": 53042,
+  "n_encoded_features": 43
+}

@@ -24,6 +24,17 @@ COMMANDS = {
     "preprocess": "python -m src.preprocessing.clustering",
     "kmeans": "python -m src.clustering.kmeans_experiment",
     "pca": "python -m src.clustering.pca_analysis",
+    "gmm": "python -m src.clustering.gmm_experiment",
+    "hierarchical": "python -m src.clustering.hierarchical_experiment",
+    "compare": "python -m src.clustering.compare_and_profile",
+}
+
+# Which script produces a figure, by file-name prefix (default: kmeans).
+FIGURE_COMMANDS = {
+    "pca_": "pca",
+    "gmm_": "gmm",
+    "hierarchical_": "hierarchical",
+    "clustering_comparison": "compare",
 }
 
 
@@ -51,7 +62,10 @@ def show_figure(name, caption=None):
     if path.exists():
         st.image(str(path), caption=caption)
     else:
-        cmd_key = "pca" if name.startswith("pca_") else "kmeans"
+        cmd_key = next(
+            (key for prefix, key in FIGURE_COMMANDS.items() if name.startswith(prefix)),
+            "kmeans",
+        )
         missing(f"Figure `{name}`", cmd_key)
 
 
@@ -210,7 +224,10 @@ def tab_comparison():
     st.markdown(
         "All clustering algorithms follow the shared evaluation contract: "
         "`random_state=42`, Silhouette Score on a fixed 10,000-row sample, "
-        "and Davies-Bouldin & Calinski-Harabasz indices on the prepared matrix."
+        "and Davies-Bouldin & Calinski-Harabasz indices on the prepared matrix. "
+        "K-Means and GMM are fitted and scored on all 53,042 rows; Agglomerative "
+        "clustering only on the 10,000-row sample (O(N²) memory), so the "
+        "like-for-like table further down scores all six models on that sample."
     )
 
     # Rebuild dynamically if Track B JSON files are present alongside Track A.
@@ -265,6 +282,113 @@ def tab_comparison():
             "`outputs/metrics/clustering/`."
         )
 
+    st.markdown("#### Like-for-like comparison on the same 10,000 rows")
+    fair = read_csv("fair_comparison_10k.csv")
+    if fair is None:
+        missing("Like-for-like comparison", "compare")
+        return
+    st.dataframe(fair.round(4), hide_index=True)
+    show_figure("clustering_comparison_10k.png")
+
+    agreement = read_csv("partition_agreement_10k.csv")
+    if agreement is not None:
+        st.markdown(
+            "**Agreement between the tuned groupings** (Adjusted Rand Index: "
+            "1 = identical, about 0 = no more than chance)"
+        )
+        st.dataframe(agreement.set_index(agreement.columns[0]).round(4))
+
+    selection = read_json("clustering_selection.json")
+    if selection is not None:
+        st.markdown("#### Deployed model")
+        st.success(f"Deployed algorithm: **{selection['deployed_algorithm']}**")
+        st.markdown(f"**Rule:** {selection['deployment_rule']}")
+        st.json(selection["checks"])
+        if not selection.get("refits_reproduced", True):
+            st.warning(
+                "Some refits did not reproduce their saved metrics; re-run the "
+                "experiment scripts."
+            )
+
+
+def _baseline_vs_tuned(payload, param_keys):
+    """Metric cards for baseline vs tuned, shared by the Track B tuning tabs."""
+    base, tuned = payload["baseline"], payload["tuned"]
+    c1, c2, c3 = st.columns(3)
+    c1.metric(
+        "Selected configuration",
+        ", ".join(str(tuned["params"][k]) for k in param_keys),
+    )
+    c2.metric(
+        "Silhouette (10k sample)",
+        f"{tuned['silhouette_10k']:.4f}",
+        delta=f"{tuned['silhouette_10k'] - base['silhouette_10k']:+.4f} vs baseline",
+    )
+    c3.metric(
+        "Davies-Bouldin Index",
+        f"{tuned['davies_bouldin']:.4f}",
+        delta=f"{tuned['davies_bouldin'] - base['davies_bouldin']:+.4f} vs baseline",
+        delta_color="inverse",
+    )
+
+
+def _search_space_table(algorithm):
+    spaces = read_csv("search_spaces.csv")
+    if spaces is not None:
+        rows = spaces[spaces["algorithm"] == algorithm]
+        if not rows.empty:
+            st.markdown("**Search space**")
+            st.dataframe(rows, hide_index=True)
+
+
+def tab_gmm_tuning():
+    gmm = read_json("gmm_metrics.json")
+    sweep = read_csv("gmm_sweep.csv")
+    if gmm is None or sweep is None:
+        missing("GMM tuning results", "gmm")
+        return
+
+    st.markdown(f"**Selection criterion:** {gmm.get('selection_criterion', '')}")
+    _baseline_vs_tuned(gmm, ["n_components", "covariance_type"])
+    st.caption(
+        f"BIC: baseline {gmm['baseline']['bic']:,.0f} → tuned "
+        f"{gmm['tuned']['bic']:,.0f} (lower is better)."
+    )
+    _search_space_table("GMM")
+    show_figure("gmm_bic_aic.png")
+    st.caption(
+        "Hollow markers fail the 3% minimum cluster share rule. BIC keeps "
+        "falling as components are added because most of the 43 features are "
+        "0/1 columns, so the share rule is what stops BIC from choosing many "
+        "tiny clusters."
+    )
+
+    st.markdown("**All configurations evaluated (n_components × covariance_type)**")
+    st.dataframe(sweep.round(4), hide_index=True)
+
+
+def tab_hierarchical_tuning():
+    hier = read_json("hierarchical_metrics.json")
+    sweep = read_csv("hierarchical_sweep.csv")
+    if hier is None or sweep is None:
+        missing("Hierarchical tuning results", "hierarchical")
+        return
+
+    st.markdown(f"**Selection criterion:** {hier.get('selection_criterion', '')}")
+    st.caption(hier.get("evaluation_data", ""))
+    _baseline_vs_tuned(hier, ["n_clusters", "linkage"])
+    _search_space_table("Agglomerative")
+    show_figure("hierarchical_dendrogram.png")
+    st.caption(
+        "Truncated Ward dendrogram of the 10,000-row sample. Complete and "
+        "average linkage reach high silhouette scores only by splitting off "
+        "clusters of 1-2 bookings, which the 3% rule rejects. Agglomerative "
+        "clustering cannot assign new bookings, so it is analysed but not deployed."
+    )
+
+    st.markdown("**All configurations evaluated (n_clusters × linkage)**")
+    st.dataframe(sweep.round(4), hide_index=True)
+
 
 def tab_tuning():
     sweep = read_csv("kmeans_sweep.csv")
@@ -315,9 +439,16 @@ def tab_tuning():
 
 
 def tab_profiles():
-    profiles = read_csv("kmeans_cluster_profiles.csv")
+    # Show the profiles of whichever model is deployed (K-Means unless
+    # compare_and_profile.py selected GMM).
+    deployed_gmm = (
+        inference.artifacts_available()
+        and inference.load_metadata().get("algorithm") == "GMM"
+    )
+    profiles_name = "gmm_cluster_profiles.csv" if deployed_gmm else "kmeans_cluster_profiles.csv"
+    profiles = read_csv(profiles_name)
     if profiles is None:
-        missing("Cluster profiles", "kmeans")
+        missing("Cluster profiles", "compare" if deployed_gmm else "kmeans")
         return
 
     st.markdown(
@@ -332,7 +463,8 @@ def tab_profiles():
             f"{row['description']}"
         )
 
-    show_figure("kmeans_cluster_profiles.png")
+    if not deployed_gmm:
+        show_figure("kmeans_cluster_profiles.png")
 
     st.markdown("**Full unscaled segment statistics**")
     st.dataframe(profiles.round(2), hide_index=True)
@@ -379,6 +511,8 @@ def render():
         "Assign Segment",
         "Model comparison",
         "K-Means tuning",
+        "GMM tuning",
+        "Hierarchical tuning",
         "Cluster profiles",
         "PCA & leakage audit",
     ])
@@ -389,6 +523,10 @@ def render():
     with tabs[2]:
         tab_tuning()
     with tabs[3]:
-        tab_profiles()
+        tab_gmm_tuning()
     with tabs[4]:
+        tab_hierarchical_tuning()
+    with tabs[5]:
+        tab_profiles()
+    with tabs[6]:
         tab_experiments()
