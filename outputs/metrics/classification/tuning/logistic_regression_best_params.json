@@ -1,0 +1,6 @@
+{
+  "C": 4.5705630998014515,
+  "class_weight": null,
+  "l1_ratio": 0.0,
+  "solver": "liblinear"
+}

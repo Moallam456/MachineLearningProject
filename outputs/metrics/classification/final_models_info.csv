@@ -1,0 +1,4 @@
+model,selected_for_deployment,decision_threshold,training_rows,training_period,fit_seconds,single_booking_latency_ms,artifact_size_MB
+xgboost,True,0.36,64119,2015-07-01 to 2017-04-30,6.96905820001848,7.95394997112453,1.25268
+random_forest,False,0.45,64119,2015-07-01 to 2017-04-30,25.53521660005208,14.038100023753941,4.505195
+svm,False,0.31,10000,2015-07-01 to 2017-04-30,66.19620719994418,9.146800031885505,5.215382
