@@ -1,0 +1,61 @@
+{
+  "model": "GMM",
+  "baseline": {
+    "params": {
+      "n_components": 3,
+      "covariance_type": "full"
+    },
+    "silhouette_10k": 0.121,
+    "davies_bouldin": 2.8341,
+    "calinski_harabasz": 3200.7,
+    "min_cluster_pct": 8.14,
+    "fit_time_seconds": 0.872,
+    "bic": -13635460.73,
+    "aic": -13661822.01,
+    "mean_max_proba": 1.0,
+    "n_clusters_found": 3
+  },
+  "tuned": {
+    "params": {
+      "n_components": 6,
+      "covariance_type": "full",
+      "n_init": 3,
+      "max_iter": 300,
+      "reg_covar": 1e-06
+    },
+    "silhouette_10k": 0.039,
+    "davies_bouldin": 3.0961,
+    "calinski_harabasz": 2312.64,
+    "min_cluster_pct": 3.78,
+    "fit_time_seconds": 6.438,
+    "bic": -16180722.24,
+    "aic": -16233453.66,
+    "mean_max_proba": 1.0,
+    "n_clusters_found": 6
+  },
+  "search_space": {
+    "n_components": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "covariance_type": [
+      "full",
+      "tied",
+      "diag",
+      "spherical"
+    ],
+    "n_init": 3,
+    "max_iter": 300,
+    "reg_covar": "1e-06 (fallback 1e-05 on failure)"
+  },
+  "selection_criterion": "Among converged runs with min_cluster_pct >= 3.0%, choose the lowest BIC (Bayesian Information Criterion, computed on all 53,042 rows). AIC is logged for reference only. No supervised labels are used.",
+  "n_rows": 53042,
+  "n_encoded_features": 43
+}

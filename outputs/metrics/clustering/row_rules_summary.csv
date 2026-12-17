@@ -1,0 +1,8 @@
+rule,rows
+rows_raw,79330
+exact_duplicates_removed,25902
+rows_after_dedup,53428
+invalid_adr_removed (<0 or >1000),1
+zero_guest_bookings_removed,154
+zero_night_bookings_removed,288
+rows_after_all_rules,53042

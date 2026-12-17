@@ -1,0 +1,56 @@
+{
+  "deployed_algorithm": "KMeans",
+  "deployment_rule": "GMM replaces K-Means as the deployed model only if the tuned GMM has every cluster >= 3% of bookings AND beats the tuned K-Means on both Silhouette (higher) and Davies-Bouldin (lower), using the full-data metrics. Agglomerative clustering is not deployable: it has no predict method for new bookings.",
+  "checks": {
+    "gmm_min_cluster_pct_ok": true,
+    "gmm_higher_silhouette": false,
+    "gmm_lower_davies_bouldin": false
+  },
+  "tuned_full_data_metrics": {
+    "KMeans": {
+      "params": {
+        "n_clusters": 7,
+        "init": "k-means++",
+        "n_init": 20,
+        "max_iter": 500
+      },
+      "silhouette_10k": 0.1253,
+      "davies_bouldin": 1.8797,
+      "calinski_harabasz": 5836.2,
+      "min_cluster_pct": 6.98,
+      "fit_time_seconds": 1.083
+    },
+    "GMM": {
+      "params": {
+        "n_components": 6,
+        "covariance_type": "full",
+        "n_init": 3,
+        "max_iter": 300,
+        "reg_covar": 1e-06
+      },
+      "silhouette_10k": 0.039,
+      "davies_bouldin": 3.0961,
+      "calinski_harabasz": 2312.64,
+      "min_cluster_pct": 3.78,
+      "fit_time_seconds": 6.438,
+      "bic": -16180722.24,
+      "aic": -16233453.66,
+      "mean_max_proba": 1.0,
+      "n_clusters_found": 6
+    },
+    "Agglomerative": {
+      "params": {
+        "n_clusters": 3,
+        "linkage": "ward"
+      },
+      "silhouette_10k": 0.1518,
+      "davies_bouldin": 2.1532,
+      "calinski_harabasz": 1189.84,
+      "min_cluster_pct": 8.81,
+      "fit_time_seconds": 2.752,
+      "n_clusters_found": 3
+    }
+  },
+  "refits_reproduced": true,
+  "note": "Agglomerative metrics in model_comparison.csv are computed on the 10,000-row sample, K-Means and GMM on all 53,042 rows; see fair_comparison_10k.csv for all six models on the same sample."
+}

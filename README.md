@@ -524,6 +524,31 @@ The two implementation files are [preprocessing_clustering.py](src/clustering/pr
 
 Each task currently has its own preprocessing. Regression keeps the original rows and fits transformations on its chronological training partition; classification uses its supplied filtered splits and fits transformations on training only; clustering removes duplicates and fits on the complete exploratory dataset.
 
+### Milestone 2: Clustering (Track A — Preprocessing, K-Means & PCA)
+
+Track A upgrades the Milestone 1 clustering workflow into a leakage-audited, modular pipeline with saved inference artifacts and Streamlit integration:
+
+- **Leakage-safe feature set & row rules (`src/preprocessing/clustering.py`):** Starts from `79,330` raw `H2.csv` bookings, removes `25,902` exact duplicate rows (`53,428` left), and filters invalid `ADR` (`< 0` or `> 1000`: 1 row), zero-guest rows (`154`), and zero-night rows (`288`), leaving **`53,042`** clean bookings. Retains **17** inputs known at booking creation and excludes **14** outcome, post-booking, or high-cardinality identifier columns (`outputs/metrics/clustering/excluded_columns.csv`).
+- **Preprocessing upgrade (`43` encoded features):** Applies `log1p + StandardScaler` to skewed durations (`LeadTime`, `StaysInWeekendNights`, `StaysInWeekNights`), linear `StandardScaler` to `ADR`, `Adults`, and `Children` (avoiding `-7 sigma` distortion on complimentary `ADR = 0` stays), bounded `log1p + MinMaxScaler` `[0, 1]` to ultra-sparse indicators (`Babies`, `PreviousCancellations`, `PreviousBookingsNotCanceled`, `IsRepeatedGuest`), cyclical `(sin, cos)` encoding to `ArrivalDateMonth`, and frequency-grouped `OneHotEncoder(min_frequency=50)` to the 6 unordered categoricals.
+- **Run commands (from repository root):**
+
+```powershell
+.\.venv\Scripts\python.exe -m src.preprocessing.clustering
+.\.venv\Scripts\python.exe -m src.clustering.kmeans_experiment
+.\.venv\Scripts\python.exe -m src.clustering.pca_analysis
+.\.venv\Scripts\python.exe -m src.inference.clustering
+.\.venv\Scripts\streamlit.exe run app.py
+```
+
+- **K-Means baseline vs. tuned (`src/clustering/kmeans_experiment.py`):** Swept `k = 2..10` and `init` in `["k-means++", "random"]` (`n_init=20`, `random_state=42`). Selected tuned config among `k in [3..10]` with `min_cluster_pct >= 3.0%` using `0.5 * norm(silhouette_10k) + 0.5 * norm(-davies_bouldin)`:
+
+| Version | Config | Silhouette (10k) | Davies-Bouldin | Calinski-Harabasz | Min Cluster Share |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Baseline | `k=3, k-means++, n_init=10` | `0.1609` | `2.0368` | `7787.55` | `8.86%` |
+| Tuned | `k=7, k-means++, n_init=20` | `0.1253` | `1.8797` | `5836.20` | `6.98%` |
+
+- **PCA analysis (`src/clustering/pca_analysis.py`):** `80%` variance requires `8` PCs, `85%` requires `9` PCs, `90%` requires `11` PCs, and `95%` requires `13` PCs (out of `43`). Clustering in 9-PC space (85% variance) preserves original-space clustering quality (`silhouette_10k_orig_space = 0.1252`, `davies_bouldin_orig_space = 1.8836`) while reducing dimensionality by `79%`. Outputs and figures are saved in `outputs/metrics/clustering/`, `outputs/figures/clustering/`, and `artifacts/clustering/` (`*.joblib` git-ignored).
+
 ## Submission
 
 Submitted source commit: **[Fill with the actual output of `git rev-parse HEAD` for the reviewed submission source.]**

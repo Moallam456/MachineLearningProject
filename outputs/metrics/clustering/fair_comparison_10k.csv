@@ -1,0 +1,7 @@
+algorithm,version,params,fitted_on_rows,evaluated_on_rows,n_clusters,silhouette,davies_bouldin,calinski_harabasz,min_cluster_pct_in_sample
+KMeans,baseline,"{""n_clusters"": 3, ""init"": ""k-means++"", ""n_init"": 10}",53042,10000,3,0.1609,2.0267,1474.38,8.86
+KMeans,tuned,"{""n_clusters"": 7, ""init"": ""k-means++"", ""n_init"": 20, ""max_iter"": 500}",53042,10000,7,0.1253,1.8803,1096.97,6.89
+GMM,baseline,"{""n_components"": 3, ""covariance_type"": ""full""}",53042,10000,3,0.121,2.8605,602.78,8.32
+GMM,tuned,"{""n_components"": 6, ""covariance_type"": ""full"", ""n_init"": 3, ""max_iter"": 300, ""reg_covar"": 1e-06}",53042,10000,6,0.039,3.1024,431.21,3.75
+Agglomerative,baseline,"{""n_clusters"": 3, ""linkage"": ""ward""}",10000,10000,3,0.1518,2.1532,1189.84,8.81
+Agglomerative,tuned,"{""n_clusters"": 3, ""linkage"": ""ward""}",10000,10000,3,0.1518,2.1532,1189.84,8.81

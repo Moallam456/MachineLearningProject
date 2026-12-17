@@ -1,0 +1,15 @@
+column,reason_excluded
+IsCanceled,Supervised target / future outcome (direct leakage; never used as input or for hyperparameter selection).
+ReservationStatus,Final booking outcome decided after booking (direct leakage).
+ReservationStatusDate,Date of the final reservation status (future information).
+AssignedRoomType,Assigned at check-in and may reflect operational upgrades (future information).
+BookingChanges,Counts amendments made until check-in or cancellation (future information).
+TotalOfSpecialRequests,Final count; requests can be added later and indirectly correlate with non-cancellation.
+RequiredCarParkingSpaces,Final count; often requested at/near arrival and indirectly correlates with non-cancellation.
+DaysInWaitingList,Only complete once a booking leaves the waiting list; highly sparse (>95% zero).
+Country,High-cardinality ISO code (~160+ categories) that introduces sparse Euclidean distance noise under one-hot encoding.
+Agent,High-cardinality agency ID (~200+ categories); sparse identifier noise.
+Company,High-cardinality corporate ID (mostly NULL); sparse identifier noise.
+ArrivalDateYear,Data collection year (2015-2017); excluded so clusters reflect booking behavior rather than calendar drift.
+ArrivalDateWeekNumber,Redundant with cyclical ArrivalDateMonth; excluded to avoid double-weighting seasonality in Euclidean distance.
+ArrivalDateDayOfMonth,Uniform day of month (1-31); adds non-segmenting calendar noise.

@@ -1,0 +1,12 @@
+algorithm,hyperparameter,search_space,best_value
+KMeans,n_clusters,"2, 3, 4, 5, 6, 7, 8, 9, 10",7
+KMeans,init,"k-means++, random",k-means++
+KMeans,n_init,fixed 20 for tuning (10 for baseline),20
+KMeans,max_iter,fixed 500,500
+GMM,n_components,"2, 3, 4, 5, 6, 7, 8, 9, 10",6
+GMM,covariance_type,"full, tied, diag, spherical",full
+GMM,n_init,fixed 3,3
+GMM,max_iter,fixed 300,300
+GMM,reg_covar,fixed 1e-06 (fallback 1e-05 on failure),1e-06
+Agglomerative,n_clusters,"2, 3, 4, 5, 6, 7, 8",3
+Agglomerative,linkage,"ward, complete, average",ward
