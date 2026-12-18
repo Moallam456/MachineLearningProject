@@ -1,0 +1,4 @@
+,KMeans,GMM,Agglomerative
+KMeans,1.0,0.0831,0.1756
+GMM,0.0831,1.0,0.2132
+Agglomerative,0.1756,0.2132,1.0

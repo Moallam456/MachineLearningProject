@@ -1,0 +1,193 @@
+{
+  "created": "2026-12-18 12:12 UTC",
+  "selected_model": "kmeans_tuned",
+  "algorithm": "KMeans",
+  "n_clusters": 7,
+  "params": {
+    "n_clusters": 7,
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 500
+  },
+  "metrics": {
+    "params": {
+      "n_clusters": 7,
+      "init": "k-means++",
+      "n_init": 20,
+      "max_iter": 500
+    },
+    "silhouette_10k": 0.1253,
+    "davies_bouldin": 1.8797,
+    "calinski_harabasz": 5836.2,
+    "min_cluster_pct": 6.98,
+    "fit_time_seconds": 1.245
+  },
+  "baseline_metrics": {
+    "params": {
+      "n_clusters": 3,
+      "init": "k-means++",
+      "n_init": 10
+    },
+    "silhouette_10k": 0.1609,
+    "davies_bouldin": 2.0368,
+    "calinski_harabasz": 7787.55,
+    "min_cluster_pct": 8.86,
+    "fit_time_seconds": 0.338
+  },
+  "selection_criterion": "Unsupervised selection among k in [3..10] with min_cluster_pct >= 3.0% maximizing equal-weight composite score: 0.5 * norm(silhouette_10k) + 0.5 * norm(-davies_bouldin); k=2 reported in sweep for comparison.",
+  "features": [
+    "LeadTime",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "ADR",
+    "Adults",
+    "Children",
+    "Babies",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "IsRepeatedGuest",
+    "ArrivalDateMonth",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType"
+  ],
+  "n_rows": 53042,
+  "n_encoded_features": 43,
+  "cluster_profiles": {
+    "0": {
+      "segment_name": "Solo Travelers",
+      "description": "10.7% of bookings; avg ADR 93.5, avg lead time 81 days, 2.8 nights (0.7 wknd / 2.1 wkdy), 1.0 adults; predominantly Online TA (42%), No Deposit (96%), 3.5% repeat guests.",
+      "bookings": 5695,
+      "share_pct": 10.74,
+      "mean_adr": 93.55,
+      "mean_lead_time": 80.8,
+      "mean_total_nights": 2.8,
+      "repeated_guest_pct": 3.49,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "1": {
+      "segment_name": "Extended Multi-Night Stays",
+      "description": "25.8% of bookings; avg ADR 100.7, avg lead time 97 days, 5.0 nights (1.6 wknd / 3.4 wkdy), 2.0 adults; predominantly Online TA (73%), No Deposit (99%), 0.3% repeat guests.",
+      "bookings": 13684,
+      "share_pct": 25.8,
+      "mean_adr": 100.68,
+      "mean_lead_time": 96.8,
+      "mean_total_nights": 5.0,
+      "repeated_guest_pct": 0.29,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "2": {
+      "segment_name": "Weekend Getaway Stays",
+      "description": "12.1% of bookings; avg ADR 105.2, avg lead time 79 days, 2.2 nights (1.5 wknd / 0.6 wkdy), 1.9 adults; predominantly Online TA (67%), No Deposit (98%), 0.9% repeat guests.",
+      "bookings": 6397,
+      "share_pct": 12.06,
+      "mean_adr": 105.19,
+      "mean_lead_time": 79.0,
+      "mean_total_nights": 2.17,
+      "repeated_guest_pct": 0.89,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "3": {
+      "segment_name": "Families with Children",
+      "description": "7.0% of bookings; avg ADR 169.0, avg lead time 87 days, 3.2 nights (0.9 wknd / 2.4 wkdy), 1.9 adults; predominantly Online TA (82%), No Deposit (100%), 0.4% repeat guests.",
+      "bookings": 3701,
+      "share_pct": 6.98,
+      "mean_adr": 169.0,
+      "mean_lead_time": 86.7,
+      "mean_total_nights": 3.23,
+      "repeated_guest_pct": 0.41,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "4": {
+      "segment_name": "Weekday-Only Stays",
+      "description": "21.1% of bookings; avg ADR 104.5, avg lead time 97 days, 2.5 nights (0.0 wknd / 2.5 wkdy), 2.0 adults; predominantly Online TA (70%), No Deposit (97%), 0.4% repeat guests.",
+      "bookings": 11176,
+      "share_pct": 21.07,
+      "mean_adr": 104.49,
+      "mean_lead_time": 97.3,
+      "mean_total_nights": 2.52,
+      "repeated_guest_pct": 0.44,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "5": {
+      "segment_name": "Last-Minute Short Stays",
+      "description": "13.7% of bookings; avg ADR 95.4, avg lead time 3 days, 1.6 nights (0.3 wknd / 1.2 wkdy), 1.5 adults; predominantly Online TA (38%), No Deposit (100%), 16.2% repeat guests.",
+      "bookings": 7242,
+      "share_pct": 13.65,
+      "mean_adr": 95.43,
+      "mean_lead_time": 2.6,
+      "mean_total_nights": 1.59,
+      "repeated_guest_pct": 16.2,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    },
+    "6": {
+      "segment_name": "Multi-Adult Group Rooms",
+      "description": "9.7% of bookings; avg ADR 166.1, avg lead time 82 days, 3.4 nights (0.9 wknd / 2.5 wkdy), 2.8 adults; predominantly Online TA (89%), No Deposit (100%), 0.2% repeat guests.",
+      "bookings": 5147,
+      "share_pct": 9.7,
+      "mean_adr": 166.05,
+      "mean_lead_time": 82.0,
+      "mean_total_nights": 3.39,
+      "repeated_guest_pct": 0.17,
+      "top_market_segment": "Online TA",
+      "top_deposit_type": "No Deposit",
+      "top_customer_type": "Transient"
+    }
+  },
+  "sklearn_version": "1.9.1",
+  "pca": {
+    "n_original_features": 43,
+    "pc1_var_pct": 20.13,
+    "pc2_var_pct": 15.14,
+    "var_2d_pct": 35.27,
+    "n_components_80": 8,
+    "n_components_85": 9,
+    "n_components_90": 11,
+    "n_components_95": 13,
+    "projected_centroids": {
+      "0": [
+        -1.2328,
+        0.2607
+      ],
+      "1": [
+        0.4332,
+        1.0143
+      ],
+      "2": [
+        -0.3188,
+        -0.0284
+      ],
+      "3": [
+        1.8966,
+        -2.1833
+      ],
+      "4": [
+        -0.0312,
+        0.2226
+      ],
+      "5": [
+        -1.8036,
+        -1.1373
+      ],
+      "6": [
+        1.851,
+        -0.2642
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+algorithm,version,params,silhouette_10k,davies_bouldin,calinski_harabasz,min_cluster_pct,fit_time_seconds
+KMeans,baseline,"{""n_clusters"": 3, ""init"": ""k-means++"", ""n_init"": 10}",0.1609,2.0368,7787.55,8.86,0.313
+KMeans,tuned,"{""n_clusters"": 7, ""init"": ""k-means++"", ""n_init"": 20, ""max_iter"": 500}",0.1253,1.8797,5836.2,6.98,1.083
+GMM,baseline,"{""n_components"": 3, ""covariance_type"": ""full""}",0.121,2.8341,3200.7,8.14,0.872
+GMM,tuned,"{""n_components"": 6, ""covariance_type"": ""full"", ""n_init"": 3, ""max_iter"": 300, ""reg_covar"": 1e-06}",0.039,3.0961,2312.64,3.78,6.438
+Agglomerative,baseline,"{""n_clusters"": 3, ""linkage"": ""ward""}",0.1518,2.1532,1189.84,8.81,2.903
+Agglomerative,tuned,"{""n_clusters"": 3, ""linkage"": ""ward""}",0.1518,2.1532,1189.84,8.81,2.752

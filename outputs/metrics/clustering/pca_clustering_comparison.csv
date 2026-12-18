@@ -1,0 +1,7 @@
+representation,n_dimensions,n_clusters,fit_time_seconds,silhouette_10k_rep_space,davies_bouldin_rep_space,calinski_harabasz_rep_space,silhouette_10k_orig_space,davies_bouldin_orig_space
+Original (Full feature space),43,7,0.814,0.1253,1.8797,5836.2,0.1253,1.8797
+"PCA (85% variance, 9 PCs)",9,7,0.481,0.158,1.6455,7582.22,0.1252,1.8836
+"PCA (90% variance, 11 PCs)",11,7,0.481,0.1436,1.7406,6771.27,0.1254,1.8807
+"PCA (95% variance, 13 PCs)",13,7,0.517,0.1354,1.8062,6337.06,0.1252,1.8807
+PCA (2 components - visualization),2,7,0.519,0.3442,0.8432,38113.77,0.0701,2.7285
+Original (Baseline k=3 reference),43,3,0.29,0.1609,2.0368,7787.55,0.1609,2.0368

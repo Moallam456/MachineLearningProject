@@ -51,9 +51,9 @@
   },
   "target_rules": "0 < ADR <= 1000",
   "trained_on": "train + validation (2015-07-01 to 2017-04-30)",
-  "created": "2026-12-15T11:03:53",
+  "created": "2026-12-18T14:00:50",
   "versions": {
-    "python": "3.14.11",
+    "python": "3.13.4",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1",
     "pandas": "3.1.0",

@@ -90,9 +90,9 @@
     "ArrivalDateYear": "Test years are later than all training years."
   },
   "trained_on": "train + validation (2015-07-01 to 2017-04-30)",
-  "created": "2026-12-15T21:08:42",
+  "created": "2026-12-18T14:04:19",
   "versions": {
-    "python": "3.14.11",
+    "python": "3.13.4",
     "scikit-learn": "1.9.1",
     "xgboost": "3.4.1",
     "pandas": "3.1.0",
