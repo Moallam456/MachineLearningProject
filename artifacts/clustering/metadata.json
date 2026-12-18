@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-15 20:59 UTC",
+  "created": "2026-12-18 12:12 UTC",
   "selected_model": "kmeans_tuned",
   "algorithm": "KMeans",
   "n_clusters": 7,
@@ -20,7 +20,7 @@
     "davies_bouldin": 1.8797,
     "calinski_harabasz": 5836.2,
     "min_cluster_pct": 6.98,
-    "fit_time_seconds": 1.083
+    "fit_time_seconds": 1.245
   },
   "baseline_metrics": {
     "params": {
@@ -32,7 +32,7 @@
     "davies_bouldin": 2.0368,
     "calinski_harabasz": 7787.55,
     "min_cluster_pct": 8.86,
-    "fit_time_seconds": 0.313
+    "fit_time_seconds": 0.338
   },
   "selection_criterion": "Unsupervised selection among k in [3..10] with min_cluster_pct >= 3.0% maximizing equal-weight composite score: 0.5 * norm(silhouette_10k) + 0.5 * norm(-davies_bouldin); k=2 reported in sweep for comparison.",
   "features": [
